@@ -24,6 +24,11 @@
 			<key>orderHint</key>
 			<integer>1</integer>
 		</dict>
+		<key>srtsynth.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>3</integer>
+		</dict>
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
@@ -38,6 +43,11 @@
 			<true/>
 		</dict>
 		<key>8338712A2F857BBD00123799</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>83BAEF96309D673200A5B4A3</key>
 		<dict>
 			<key>primary</key>
 			<true/>
