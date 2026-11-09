@@ -46,7 +46,7 @@ int procopt(GOPT *p) {
     if ((p->mission != NULL) && !missionisvalid(&(p->mission))) {
         return 1;
     }
-    printf("opind: %d  argc: %d\n\n",optind,p->cl.argc);
+    
     if (optind == p->cl.argc) {
         printf("ERROR*** Missing input file\n\n");
         return 1;
@@ -56,6 +56,6 @@ int procopt(GOPT *p) {
         return 1;
     }
     
-    p->infname = p->cl.argv[p->cl.argc-1];
+    p->infname = p->cl.argv[optind];
     return 0;
 }
