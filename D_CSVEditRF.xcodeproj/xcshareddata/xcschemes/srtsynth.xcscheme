@@ -73,7 +73,7 @@
             isEnabled = "NO">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-wa:A"
+            argument = "-wa:P"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -86,11 +86,11 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "&quot;/Users/Shared/MyRoot/laf/Drone/Missions/Air 3S/AldineActivity_19-10-2026/Data/Airdata/2026-10-19-11-43-Flight-Airdata.csv&quot;"
-            isEnabled = "YES">
+            isEnabled = "NO">
          </CommandLineArgument>
          <CommandLineArgument
             argument = "&quot;/Users/Shared/MyRoot/laf/Drone/Missions/Air 3S/Peggy_09-11-2026/Data/Airdata/2026-11-09-13-21-Flight-Airdata.csv&quot;"
-            isEnabled = "NO">
+            isEnabled = "YES">
          </CommandLineArgument>
       </CommandLineArguments>
    </LaunchAction>
