@@ -49,18 +49,23 @@ int process(FILE *fin) {
         }
         
         if (!ncmpfld(vid,CMPSTRT,',')) {
-            if (sVid == VID_OFF  &&  sVid != VID_UNDEF) {
+            if (sVid == VID_OFF) {
                 printf("video switched on:  line %5d\n",line);
             }
             sVid = VID_ON;
         }
         else {
-            if (sVid == VID_ON  &&  sVid != VID_UNDEF) {
+            if (sVid == VID_ON) {
                 printf("video switched off: line %5d\n",line);
             }
             sVid = VID_OFF;
         }
     }
+    
+    if (sVid == VID_ON) {
+        printf("video switched off: line %5d\n",line);
+    }
+    
     return 0;
 }
 
