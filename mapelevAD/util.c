@@ -23,7 +23,7 @@ int initio(char *mission,IO *io) {
         return 1;
     }
     
-    if (dgetdirfilelist(csvpath, &dlist, T_CSVFILE) <0/*!= 1*/) {
+    if (dgetdirfilelist(csvpath, &dlist, T_CSVFILE) != 1) {
         printf("ERROR***  Directory '%s' must contain singular AirData '.csv' file\n\n",csvpath);
         return 1;
     }

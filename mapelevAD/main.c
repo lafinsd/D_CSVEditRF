@@ -16,13 +16,6 @@
 
 #define VERSION "1.0"
 
-/*
- #define INF "/Users/Shared/MyRoot/laf/Drone/Missions/Air 3S/cPeggy_09-11-2026.nobkup/Data/Airdata/2026-11-09-13-21-Flight-Airdata.csv"
-
- #define OUTF "/Users/Shared/MyRoot/laf/Drone/Missions/Air 3S/cPeggy_09-11-2026.nobkup/Data/Airdata/2026-11-09-13-21-Flight-Airdata_aug.csv"
-
- #define ELEV "/Users/Shared/MyRoot/laf/Drone/Missions/Air 3S/cPeggy_09-11-2026.nobkup/Data/Workspace/gpselev.csv"
- */
 int main(int argc, char **argv) {
     char *pbuf = buildcontext();
     GOPT *opts = malloc(sizeof(GOPT));
