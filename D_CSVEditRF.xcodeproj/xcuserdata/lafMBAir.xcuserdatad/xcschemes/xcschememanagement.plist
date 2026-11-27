@@ -9,6 +9,11 @@
 			<key>orderHint</key>
 			<integer>3</integer>
 		</dict>
+		<key>mapelevAD.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>4</integer>
+		</dict>
 		<key>mergeADPh.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
@@ -43,6 +48,11 @@
 			<true/>
 		</dict>
 		<key>8338712A2F857BBD00123799</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>83683DC730B877CE0050BA97</key>
 		<dict>
 			<key>primary</key>
 			<true/>

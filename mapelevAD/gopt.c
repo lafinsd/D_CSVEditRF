@@ -2,9 +2,8 @@
 //  gopt.c
 //  D_CSVEditRF
 //
-//  Created by Larry on 11/5/26.
+//  Created by Larry on 11/26/26.
 //
-
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -20,7 +19,6 @@ int procopt(GOPT *p) {
     
     mkoptinfo(OPT_STRING);
     
-    p->xtnd    = 0;
     p->mission = NULL;
     
     opterr = 0;   // suppress error message from getopt()
@@ -28,10 +26,6 @@ int procopt(GOPT *p) {
         switch (gopt) {
             case 'w':
                 p->mission = optarg;
-                break;
-                
-            case 'k':
-                p->xtnd = 1;
                 break;
                 
             case '?':
@@ -43,19 +37,18 @@ int procopt(GOPT *p) {
         lastoptind = optind;
     }
     
-    if ((p->mission != NULL) && !missionisvalid(&(p->mission))) {
+    if (p->mission == NULL) {
+        printf("ERROR***  Missing Mission\n\n");
+        return 1;
+    }
+    else if (!missionisvalid(&(p->mission))) {
         return 1;
     }
     
-    if (optind == p->cl.argc) {
-        printf("ERROR*** Missing input file\n\n");
-        return 1;
-    }
-    else if (optind != (p->cl.argc-1)) {
+     if (optind != (p->cl.argc)) {
         printf("ERROR***  Too many arguments\n\n");
         return 1;
     }
-    
-    p->infname = p->cl.argv[optind];
+
     return 0;
 }

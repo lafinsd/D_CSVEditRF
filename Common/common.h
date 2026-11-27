@@ -8,6 +8,8 @@
 #ifndef common_h
 #define common_h
 
+#define GPSELEVIN    "gpselev.csv"
+
 typedef struct {
     int    count;
     char **strings;

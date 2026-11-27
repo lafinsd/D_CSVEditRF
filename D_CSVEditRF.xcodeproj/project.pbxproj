@@ -10,6 +10,7 @@
 		833871572F857CF400123799 /* libMyDLDronelib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 833871552F857CF400123799 /* libMyDLDronelib.dylib */; };
 		833871582F857D9400123799 /* libMyDLDronelib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 833871552F857CF400123799 /* libMyDLDronelib.dylib */; };
 		833871602F857E4100123799 /* libMyDLDronelib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 833871552F857CF400123799 /* libMyDLDronelib.dylib */; };
+		83683E0930B881840050BA97 /* libMyDLDronelib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 833871552F857CF400123799 /* libMyDLDronelib.dylib */; };
 		83B7BC8A2FC60C9800C2334C /* libMyDLCommon.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 83B7BC882FC60C9800C2334C /* libMyDLCommon.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		83BAEFA2309D6B1200A5B4A3 /* libMyDLCommon.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 83B7BC882FC60C9800C2334C /* libMyDLCommon.dylib */; };
 		83BAEFA3309D6B1200A5B4A3 /* libMyDLDronelib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 833871552F857CF400123799 /* libMyDLDronelib.dylib */; };
@@ -35,6 +36,15 @@
 			runOnlyForDeploymentPostprocessing = 1;
 		};
 		833871292F857BBD00123799 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+		83683DC630B877CE0050BA97 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = /usr/share/man/man1/;
@@ -70,6 +80,7 @@
 		833871202F857BAF00123799 /* remapAD */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = remapAD; sourceTree = BUILT_PRODUCTS_DIR; };
 		8338712B2F857BBD00123799 /* remapPh */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = remapPh; sourceTree = BUILT_PRODUCTS_DIR; };
 		833871552F857CF400123799 /* libMyDLDronelib.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libMyDLDronelib.dylib; path = ../../../../usr/local/lib/libMyDLDronelib.dylib; sourceTree = "<group>"; };
+		83683DC830B877CE0050BA97 /* mapelevAD */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = mapelevAD; sourceTree = BUILT_PRODUCTS_DIR; };
 		83B7BC882FC60C9800C2334C /* libMyDLCommon.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libMyDLCommon.dylib; path = ../../../../usr/local/lib/libMyDLCommon.dylib; sourceTree = "<group>"; };
 		83BAEF97309D673200A5B4A3 /* srtsynth */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = srtsynth; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -116,14 +127,14 @@
 			path = remapPh;
 			sourceTree = "<group>";
 		};
+		83683DC930B877CE0050BA97 /* mapelevAD */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = mapelevAD;
+			sourceTree = "<group>";
+		};
 		837D08303094E2C700AE03A8 /* app_support */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = app_support;
-			sourceTree = "<group>";
-		};
-		83BAEF98309D673200A5B4A3 /* srtsynth */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = srtsynth;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -153,6 +164,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		83683DC530B877CE0050BA97 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83683E0930B881840050BA97 /* libMyDLDronelib.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		83BAEF94309D673200A5B4A3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -173,7 +192,7 @@
 				833871162F857BA300123799 /* mergeADPh */,
 				833871212F857BAF00123799 /* remapAD */,
 				8338712C2F857BBD00123799 /* remapPh */,
-				83BAEF98309D673200A5B4A3 /* srtsynth */,
+				83683DC930B877CE0050BA97 /* mapelevAD */,
 				833871532F857CF400123799 /* Frameworks */,
 				833870DC2F85504600123799 /* Products */,
 			);
@@ -186,6 +205,7 @@
 				833871202F857BAF00123799 /* remapAD */,
 				8338712B2F857BBD00123799 /* remapPh */,
 				83BAEF97309D673200A5B4A3 /* srtsynth */,
+				83683DC830B877CE0050BA97 /* mapelevAD */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -270,6 +290,28 @@
 			productReference = 8338712B2F857BBD00123799 /* remapPh */;
 			productType = "com.apple.product-type.tool";
 		};
+		83683DC730B877CE0050BA97 /* mapelevAD */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 83683DCC30B877CE0050BA97 /* Build configuration list for PBXNativeTarget "mapelevAD" */;
+			buildPhases = (
+				83683DC430B877CE0050BA97 /* Sources */,
+				83683DC530B877CE0050BA97 /* Frameworks */,
+				83683DC630B877CE0050BA97 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				83683DC930B877CE0050BA97 /* mapelevAD */,
+			);
+			name = mapelevAD;
+			packageProductDependencies = (
+			);
+			productName = mapelevAD;
+			productReference = 83683DC830B877CE0050BA97 /* mapelevAD */;
+			productType = "com.apple.product-type.tool";
+		};
 		83BAEF96309D673200A5B4A3 /* srtsynth */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 83BAEF9D309D673300A5B4A3 /* Build configuration list for PBXNativeTarget "srtsynth" */;
@@ -281,9 +323,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				83BAEF98309D673200A5B4A3 /* srtsynth */,
 			);
 			name = srtsynth;
 			packageProductDependencies = (
@@ -310,6 +349,9 @@
 					8338712A2F857BBD00123799 = {
 						CreatedOnToolsVersion = 26.3;
 					};
+					83683DC730B877CE0050BA97 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					83BAEF96309D673200A5B4A3 = {
 						CreatedOnToolsVersion = 27.2;
 					};
@@ -333,6 +375,7 @@
 				8338711F2F857BAF00123799 /* remapAD */,
 				8338712A2F857BBD00123799 /* remapPh */,
 				83BAEF96309D673200A5B4A3 /* srtsynth */,
+				83683DC730B877CE0050BA97 /* mapelevAD */,
 			);
 		};
 /* End PBXProject section */
@@ -353,6 +396,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		833871272F857BBD00123799 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		83683DC430B877CE0050BA97 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -553,6 +603,24 @@
 			};
 			name = Release;
 		};
+		83683DCD30B877CE0050BA97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		83683DCE30B877CE0050BA97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
 		83BAEF9B309D673300A5B4A3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -606,6 +674,15 @@
 			buildConfigurations = (
 				833871302F857BBD00123799 /* Debug */,
 				833871312F857BBD00123799 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		83683DCC30B877CE0050BA97 /* Build configuration list for PBXNativeTarget "mapelevAD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83683DCD30B877CE0050BA97 /* Debug */,
+				83683DCE30B877CE0050BA97 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
