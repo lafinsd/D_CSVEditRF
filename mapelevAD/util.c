@@ -75,7 +75,7 @@ int make_elev(IO *io) {
     
     fgets(inbuf,BUFSZ,fin);
     cp = strchr(inbuf,'\n');
-    sprintf(cp,",my_MSL_at_drone_location,my_drone AGL\n");
+    sprintf(cp,",py_MSL_at_drone_location,py_drone AGL\n");
     fputs(inbuf,fout);
 
     fgets(inbuf,BUFSZ,fin);
