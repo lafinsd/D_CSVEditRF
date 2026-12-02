@@ -14,8 +14,13 @@ typedef struct {
     FILE *csvout;
 } IO;
 
-#define  HEIGHTCOL  4
-#define  PREFXLEN   1
+#define  ADHGTABVTO    4
+#define  ADHGTABVGRND  5
+#define  ADHGTMSL      6
+#define  PYMSL        52
+#define  PYDAGL       53
+
+#define  PREFXLEN      1
 
 int initio(char *,IO *);
 int make_elev(IO *);

@@ -13,6 +13,10 @@
 #include "libcommon.h"
 #include "util.h"
 
+static char *colcopy(char *,int,int);
+static char *colexchange(char *,int,int);
+static int maxcoldiff(char *);
+
 int initio(char *mission,IO *io) {
     char      fpath[200];
     DLST_INFO dlist;
@@ -93,6 +97,8 @@ int make_elev(IO *io) {
     
     while (!done) {
         while (curinline < nxtelevline) {
+            char *outbuf1,*outbuf2;
+            
             cp  = strchr(inbuf,'\n');
             *cp = ',';
             
@@ -101,14 +107,21 @@ int make_elev(IO *io) {
                 int   intelev,intheight,hag;
                 
                 sscanf(curelev,"%d",&intelev);
-                sscanf(fldloc(inbuf,HEIGHTCOL),"%f",&fheight);
+                sscanf(fldloc(inbuf,ADHGTABVTO),"%f",&fheight);
                 fheight+=.5;
                 intheight = (int)fheight;
                 hag = takeoffalt + intheight - intelev;
                 sprintf(cp+1,"%s,%d\n",curelev,hag);
             }
 
-            fputs(inbuf,fout);
+            outbuf1 = colcopy(inbuf,ADHGTABVGRND,PYDAGL);
+            outbuf2 = colcopy(outbuf1,ADHGTMSL,PYMSL);
+            
+            fputs(outbuf2,fout);
+            
+            free(outbuf1);
+            free(outbuf2);
+            
             if (fgets(inbuf,BUFSZ,fin) == NULL) {
                 done = 1;
                 break;
@@ -133,4 +146,100 @@ int make_elev(IO *io) {
     fclose(felev);
     
     return 0;
+}
+
+static char *colcopy(char *inbuf,int tocol,int fromcol) {
+    char *newline;
+    int len = countcols(inbuf)-1;
+    
+    if ((tocol > len) || (fromcol > len) || (tocol < 0) || (fromcol < 0)) {
+        printf("ERROR***  Column spec out of range (%s:%d)\n\n",__func__,__LINE__);
+        exit(1);
+    }
+    
+    newline = calloc(1,strlen(inbuf)+maxcoldiff(inbuf)+1);
+    sprintf(newline,"%s",inbuf);
+    
+    char *to   = fldloc(newline,tocol);
+    char *from = fldloc(newline,fromcol);
+    
+    if (tocol < fromcol) {
+        while (*from != ',' && *from != '\n') {
+            *to++ = *from++;
+        }
+        sprintf(to,",%s",fldloc(inbuf,tocol+1));
+    }
+    if (tocol > fromcol) {
+        
+        while (*from != ',') {
+            *to++ = *from++;
+        }
+        if (tocol < len) {
+            sprintf(to,",%s",fldloc(inbuf,tocol+1));
+        }
+        else {
+            sprintf(to,"\n");
+        }
+    }
+    
+    return newline;
+}
+
+static char *colexchange(char *inbuf,int col1,int col2) {
+    char *s1;
+    char *s2,*s3,*cp;
+    
+    {
+        int tmp = countcols(inbuf)-1;
+        
+        if ((col1 > tmp) || (col2 > tmp) || (col1 < 0) || (col2 < 0)) {
+            printf("ERROR***  Column spec out of range (%s:%d)\n\n",__func__,__LINE__);
+            exit(1);
+        }
+        if (col1 > col2) {
+            tmp  = col1;
+            col1 = col2;
+            col2 = tmp;
+        }
+    }
+    
+    s1 = calloc(1,strlen(inbuf)+maxcoldiff(inbuf)+1);
+    
+    sprintf(s1,"%s",inbuf);
+    
+    s2 = colcopy(s1,col1,col2);
+    s3 = colcopy(s1,col2,col1);
+    
+    cp  = fldloc(s2,col2);
+    *cp = '\0';
+    
+    sprintf(s1,"%s",s2);
+    cp  = fldloc(s3,col2);
+    strcat(s1,cp);
+    
+    return s1;
+}
+
+static int maxcoldiff(char *line) {
+    int   numc = countcols(line)-1;
+    char *next,*now=line,*cp;
+    long  diff,max=0,min=1000;
+    
+    for (int i=1;i<numc;++i) {
+        next = fldloc(line,i);
+        diff = next - now;
+        
+        if (diff > max) {
+            max = diff;
+            cp=now;
+        }
+        
+        if (diff < min) {
+            min = diff;
+        }
+        
+        now = next;
+    }
+    
+    return (int)(max-min);
 }
