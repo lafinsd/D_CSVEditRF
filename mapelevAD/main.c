@@ -30,7 +30,9 @@ int main(int argc, char **argv) {
         return 1;
     }
     
-    initio(opts->mission,&io);
+    if (initio(opts->mission,&io)) {
+        return 1;
+    }
   
     make_elev(&io);
     

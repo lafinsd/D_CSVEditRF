@@ -44,6 +44,10 @@ int initio(char *mission,IO *io) {
         return 1;
     }
     sprintf(fpath,"%s/%s%s",prcspath,ELEVCSV,dlist.flist[0]);
+    if (file_exists(fpath)) {
+        printf("ERROR***  Output file '%s' already exists\n\n",fpath);
+        return 1;
+    }
     if ((io->csvout=fopen(fpath,"w")) == NULL) {
         printf("ERROR***  Can't open '%s\n\n)",fpath);
         return 1;
@@ -104,14 +108,19 @@ int make_elev(IO *io) {
             
             {
                 float fheight;
-                int   intelev,intheight,hag;
+                int   intelev,intheight,hag,len;
                 
                 sscanf(curelev,"%d",&intelev);
                 sscanf(fldloc(inbuf,ADHGTABVTO),"%f",&fheight);
                 fheight+=.5;
                 intheight = (int)fheight;
                 hag = takeoffalt + intheight - intelev;
-                sprintf(cp+1,"%s,%d\n",curelev,hag);
+                
+                sprintf(cp+1,"%s,%d,%d\n",curelev,hag,intheight);
+                char *tmpline = colcopy(inbuf,ADHGTABVTO,(len=countcols(inbuf)-1));
+                sprintf(fldloc(tmpline,len)-1,"\n");
+                strcpy(inbuf,tmpline);
+                free(tmpline);
             }
 
             outbuf1 = colcopy(inbuf,ADHGTABVGRND,PYDAGL);
