@@ -56,7 +56,7 @@ int initio(char *mission,IO *io) {
     }
     sprintf(fpath,"%s%s",wspath,GPSELEVFN);
     if ((io->elevin=fopen(fpath,"r")) == NULL) {
-        printf("ERROR***  Can't open '%s\n\n)",fpath);
+        printf("ERROR***  Can't open '%s'\n\n",fpath);
         return 1;
     }
     
