@@ -77,10 +77,18 @@ int make_elev(IO *io) {
     int   nxtelevline,curinline,done = 0;
     int   takeoffalt;
     
+    
+    // Switch Python vs. original drone MSL and drone AGL column headings
     fgets(inbuf,BUFSZ,fin);
     cp = strchr(inbuf,'\n');
-    sprintf(cp,",py_MSL_at_drone_location,py_drone AGL\n");
-    fputs(inbuf,fout);
+    sprintf(cp,",py_MSL_at_drone_location,py_drone_AGL\n");
+    {
+        char *cp = colexchange(inbuf,ADHGTABVGRND,PYDAGL);
+        char *cp1 = colexchange(cp,ADHGTMSL,PYMSL);
+        fputs(cp1,fout);
+        free(cp);
+        free(cp1);
+    }
 
     fgets(inbuf,BUFSZ,fin);
     curinline = 2;
@@ -119,8 +127,9 @@ int make_elev(IO *io) {
                 free(tmpline);
             }
 
-            outbuf1 = colcopy(inbuf,ADHGTABVGRND,PYDAGL);
-            outbuf2 = colcopy(outbuf1,ADHGTMSL,PYMSL);
+            // Switch Python vs. original drone MSL and drone AGL column data
+            outbuf1 = colexchange(inbuf,ADHGTABVGRND,PYDAGL);
+            outbuf2 = colexchange(outbuf1,ADHGTMSL,PYMSL);
             
             fputs(outbuf2,fout);
             
